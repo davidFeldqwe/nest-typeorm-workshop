@@ -1,0 +1,24 @@
+{
+  "_comment": "This file controls which entities are enabled for synchronization. Set 'enabled: true' to include an entity when running 'pnpm run sync:entities'. Set 'enabled: false' to exclude it.",
+  "Manager": {
+    "enabled": true,
+    "path": "src/entities/manager.entity"
+  },
+  "School": {
+    "enabled": true,
+    "path": "src/entities/school.entity"
+  },
+  "Class": {
+    "enabled": true,
+    "path": "src/entities/class.entity"
+  },
+  "Teacher": {
+    "enabled": true,
+    "path": "src/entities/teacher.entity"
+  },
+  "Student": {
+    "enabled": true,
+    "path": "src/entities/student.entity"
+  }
+}
+
