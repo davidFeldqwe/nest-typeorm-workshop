@@ -3,8 +3,10 @@ import {
   Get,
   Post,
   Body,
+  Param,
   UseGuards,
   Request,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { ClassesService } from './classes.service';
 import { CreateClassDto } from './dto/create-class.dto';
@@ -28,20 +30,38 @@ export class ClassesController {
    */
   @Get()
   findAll(@Request() req: any) {
-    // TODO: Call classesService.findAll() and return the result
-    // Hint: The service method returns Promise<Class[]>
-    return { message: 'TODO: Implement GET /classes endpoint' };
+    return this.classesService.findAll();
+  }
+
+  /**
+   * GET /classes/:id
+   * Get a single class by ID
+   */
+  @Get(':id')
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.classesService.findOne(id);
   }
 
   /**
    * POST /classes
-   * Create a new class
+   * Create a new class (within manager's school)
    */
   @Post()
-  create(@Body() createClassDto: CreateClassDto) {
-    // TODO: Call classesService.create() with the DTO and return the result
-    // Hint: The service method returns Promise<Class>
-    return { message: 'TODO: Implement POST /classes endpoint' };
+  create(@Body() createClassDto: CreateClassDto, @Request() req: any) {
+    return this.classesService.create(createClassDto, req.managerId);
+  }
+
+  /**
+   * POST /classes/:id/move
+   * Move class to another school
+   */
+  @Post(':id/move')
+  moveClass(
+    @Param('id', ParseIntPipe) classId: number,
+    @Body() body: { newSchoolId: number },
+    @Request() req: any,
+  ) {
+    return this.classesService.moveClass(classId, body.newSchoolId, req.managerId);
   }
 }
 

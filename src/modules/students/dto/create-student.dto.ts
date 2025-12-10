@@ -1,26 +1,33 @@
+import { IsString, IsEmail, IsNotEmpty, IsDateString, IsInt } from 'class-validator';
+
 /**
  * Create Student DTO (Data Transfer Object)
  * 
  * DTOs define the shape of data for API requests and enable validation.
- * 
- * TODO: Add validation decorators from 'class-validator'
- * TODO: Import IsString, IsEmail, IsNotEmpty, IsDateString decorators
  */
 export class CreateStudentDto {
-  // TODO: Add @IsString() and @IsNotEmpty() decorators
+  @IsString()
+  @IsNotEmpty()
   name: string;
 
-  // TODO: Add @IsEmail() and @IsNotEmpty() decorators
+  @IsEmail()
+  @IsNotEmpty()
   email: string;
 
-  // TODO: Add @IsString() and @IsNotEmpty() decorators
+  @IsString()
+  @IsNotEmpty()
   phoneNumber: string;
 
-  // TODO: Add @IsDateString() decorator
+  @IsDateString()
+  @IsNotEmpty()
   dateOfBirth: Date;
 
-  // TODO: Add validation for foreign keys when implementing relationships
-  // classId: number;
-  // schoolId: number;
+  @IsInt()
+  @IsNotEmpty()
+  classId: number;
+
+  @IsInt()
+  @IsNotEmpty()
+  schoolId: number;
 }
 

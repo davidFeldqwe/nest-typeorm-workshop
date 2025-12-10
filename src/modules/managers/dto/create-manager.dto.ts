@@ -1,19 +1,21 @@
+import { IsString, IsEmail, IsNotEmpty } from 'class-validator';
+
 /**
  * Create Manager DTO (Data Transfer Object)
  * 
  * DTOs define the shape of data for API requests and enable validation.
- * 
- * TODO: Add validation decorators from 'class-validator'
- * TODO: Import IsString, IsEmail, IsNotEmpty decorators
  */
 export class CreateManagerDto {
-  // TODO: Add @IsString() and @IsNotEmpty() decorators
+  @IsString()
+  @IsNotEmpty()
   name: string;
 
-  // TODO: Add @IsEmail() and @IsNotEmpty() decorators
+  @IsEmail()
+  @IsNotEmpty()
   email: string;
 
-  // TODO: Add @IsString() and @IsNotEmpty() decorators
+  @IsString()
+  @IsNotEmpty()
   phoneNumber: string;
 }
 

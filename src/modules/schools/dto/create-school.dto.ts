@@ -1,22 +1,25 @@
+import { IsString, IsNotEmpty, IsOptional } from 'class-validator';
+
 /**
  * Create School DTO (Data Transfer Object)
  * 
  * DTOs define the shape of data for API requests and enable validation.
- * 
- * TODO: Add validation decorators from 'class-validator'
- * TODO: Import IsString, IsNotEmpty decorators
  */
 export class CreateSchoolDto {
-  // TODO: Add @IsString() and @IsNotEmpty() decorators
+  @IsString()
+  @IsNotEmpty()
   name: string;
 
-  // TODO: Add @IsString() and @IsNotEmpty() decorators
+  @IsString()
+  @IsNotEmpty()
   address: string;
 
-  // TODO: Add @IsString() and @IsNotEmpty() decorators
+  @IsString()
+  @IsNotEmpty()
   phoneNumber: string;
 
-  // TODO: Add @IsString() decorator (optional field, no @IsNotEmpty())
+  @IsString()
+  @IsOptional()
   description?: string;
 }
 

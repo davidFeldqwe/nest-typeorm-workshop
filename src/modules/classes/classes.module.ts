@@ -1,18 +1,19 @@
 import { Module } from '@nestjs/common';
-// TODO: Import TypeOrmModule from '@nestjs/typeorm'
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { ClassesController } from './classes.controller';
 import { ClassesService } from './classes.service';
 import { Class } from '../../entities/class.entity';
+import { School } from '../../entities/school.entity';
+import { Manager } from '../../entities/manager.entity';
+import { CommonModule } from '../../common/common.module';
 
 /**
  * Classes Module
- * 
- * TODO: Uncomment TypeOrmModule.forFeature once you've added TypeORM decorators
  */
 @Module({
   imports: [
-    // TODO: Uncomment this once you've added TypeORM decorators to the Class entity
-    // TypeOrmModule.forFeature([Class]),
+    TypeOrmModule.forFeature([Class, School, Manager]),
+    CommonModule,
   ],
   controllers: [ClassesController],
   providers: [ClassesService],

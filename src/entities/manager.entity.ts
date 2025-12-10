@@ -1,22 +1,27 @@
+import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 import { BaseEntity } from '../common/base.entity';
+import { School } from './school.entity';
 
 /**
  * Manager Entity
  * 
  * This entity represents a school manager/administrator.
- * 
- * TODO: Add TypeORM decorators to this class:
  */
+@Entity('managers')
 export class Manager extends BaseEntity {
+  @PrimaryGeneratedColumn()
   id: number;
 
+  @Column({ type: 'varchar', length: 255 })
   name: string;
 
+  @Column({ type: 'varchar', length: 255, unique: true })
   email: string;
 
+  @Column({ type: 'varchar', length: 50 })
   phoneNumber: string;
 
-  // TODO: Add relationship decorators
-
+  @OneToMany(() => School, (school) => school.manager)
+  schools: School[];
 }
 

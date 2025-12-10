@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-// TODO: Import InjectRepository from '@nestjs/typeorm'
-// TODO: Import Repository from 'typeorm'
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { Manager } from '../../entities/manager.entity';
 import { CreateManagerDto } from './dto/create-manager.dto';
 
@@ -8,39 +8,52 @@ import { CreateManagerDto } from './dto/create-manager.dto';
  * Managers Service
  * 
  * Services in NestJS contain business logic and are responsible for data manipulation.
- * 
- * TODO: Uncomment repository injection once you've added TypeORM decorators to Manager entity
- * TODO: Implement all CRUD operations using the repository
  */
 @Injectable()
 export class ManagersService {
   constructor(
-    // TODO: Import and inject the Manager repository
-    // Hint: Use @InjectRepository(Manager) decorator
-    // Hint: Type should be Repository<Manager>
-  ) {}
+    @InjectRepository(Manager)
+    private readonly managerRepository: Repository<Manager>,
+  ) { }
 
   /**
    * Find all managers
-   * 
-   * TODO: Use repository.find() to get all managers from database
-   * Hint: repository.find() returns Promise<Manager[]>
    */
   async findAll(): Promise<Manager[]> {
-    // TODO: Implement this method
-    throw new Error('TODO: Implement findAll() method');
+    return await this.managerRepository.find();
+  }
+
+  /**
+   * Find a manager by ID
+   */
+  async findOne(id: number): Promise<Manager | null> {
+    return await this.managerRepository.findOne({ where: { id } });
+  }
+
+  /**
+   * Find a manager by email
+   */
+  async findByEmail(email: string): Promise<Manager | null> {
+    return await this.managerRepository.findOne({ where: { email } });
   }
 
   /**
    * Create a new manager
-   * 
-   * TODO: Use repository.create() and repository.save() to create a new manager
-   * Hint: repository.create(dto) creates an entity instance
-   * Hint: repository.save(entity) saves it to the database
    */
   async create(createManagerDto: CreateManagerDto): Promise<Manager> {
-    // TODO: Implement this method
-    throw new Error('TODO: Implement create() method');
+    const manager = this.managerRepository.create(createManagerDto);
+    return await this.managerRepository.save(manager);
+  }
+
+  /**
+   * Login - returns manager ID if email exists
+   */
+  async login(email: string): Promise<{ managerId: number } | null> {
+    const manager = await this.findByEmail(email);
+    if (!manager) {
+      return null;
+    }
+    return { managerId: manager.id };
   }
 }
 

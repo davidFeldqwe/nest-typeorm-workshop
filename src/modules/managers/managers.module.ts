@@ -1,19 +1,15 @@
 import { Module } from '@nestjs/common';
-// TODO: Import TypeOrmModule from '@nestjs/typeorm'
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { ManagersController } from './managers.controller';
 import { ManagersService } from './managers.service';
 import { Manager } from '../../entities/manager.entity';
+import { CommonModule } from '../../common/common.module';
 
 /**
  * Managers Module
- * 
- * TODO: Uncomment TypeOrmModule.forFeature once you've added TypeORM decorators
  */
 @Module({
-  imports: [
-    // TODO: Uncomment this once you've added TypeORM decorators to the Manager entity
-    // TypeOrmModule.forFeature([Manager]),
-  ],
+  imports: [TypeOrmModule.forFeature([Manager]), CommonModule],
   controllers: [ManagersController],
   providers: [ManagersService],
   exports: [ManagersService],

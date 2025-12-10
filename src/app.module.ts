@@ -9,6 +9,7 @@ import { SchoolsModule } from './modules/schools/schools.module';
 import { ClassesModule } from './modules/classes/classes.module';
 import { TeachersModule } from './modules/teachers/teachers.module';
 import { StudentsModule } from './modules/students/students.module';
+import { CommonModule } from './common/common.module';
 
 /**
  * App Module (Root Module)
@@ -46,6 +47,7 @@ import { StudentsModule } from './modules/students/students.module';
     }),
 
     // Import all feature modules
+    CommonModule,
     ManagersModule,
     SchoolsModule,
     ClassesModule,
