@@ -1,4 +1,3 @@
-import { BaseEntity } from '../common/base.entity';
 
 /**
  * Teacher Entity
@@ -7,7 +6,7 @@ import { BaseEntity } from '../common/base.entity';
  * 
  * TODO: Add TypeORM decorators and relationships:
  */
-export class Teacher extends BaseEntity {
+export class Teacher {
   id: number;
 
   name: string;
