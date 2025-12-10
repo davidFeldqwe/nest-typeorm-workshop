@@ -2,7 +2,6 @@ import { Module } from '@nestjs/common';
 // TODO: Import TypeOrmModule from '@nestjs/typeorm'
 import { ManagersController } from './managers.controller';
 import { ManagersService } from './managers.service';
-import { Manager } from '../../entities/manager.entity';
 
 /**
  * Managers Module
@@ -18,5 +17,5 @@ import { Manager } from '../../entities/manager.entity';
   providers: [ManagersService],
   exports: [ManagersService],
 })
-export class ManagersModule {}
+export class ManagersModule { }
 
